@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的导航站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .category {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .category-title {
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            padding-left: 5px;
+        }
+        
+        .link-button {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .link-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .link-text {
+            font-weight: 500;
+        }
+        
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧭 我的导航站</h1>
+            <p>一键直达常用网站</p>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">🔧 开发工具</div>
+            <a href="https://github.com" class="link-button" target="_blank">
+                <span class="link-icon">🐙</span>
+                <span class="link-text">GitHub</span>
+            </a>
+            <a href="https://stackoverflow.com" class="link-button" target="_blank">
+                <span class="link-icon">📚</span>
+                <span class="link-text">Stack Overflow</span>
+            </a>
+            <a href="https://developer.mozilla.org" class="link-button" target="_blank">
+                <span class="link-icon">📖</span>
+                <span class="link-text">MDN 文档</span>
+            </a>
+            <a href="https://npmjs.com" class="link-button" target="_blank">
+                <span class="link-icon">📦</span>
+                <span class="link-text">npm</span>
+            </a>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">🔍 搜索引擎</div>
+            <a href="https://www.google.com" class="link-button" target="_blank">
+                <span class="link-icon">🌐</span>
+                <span class="link-text">Google</span>
+            </a>
+            <a href="https://www.bing.com" class="link-button" target="_blank">
+                <span class="link-icon">🔍</span>
+                <span class="link-text">Bing</span>
+            </a>
+            <a href="https://www.baidu.com" class="link-button" target="_blank">
+                <span class="link-icon">🐼</span>
+                <span class="link-text">百度</span>
+            </a>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">📱 社交媒体</div>
+            <a href="https://twitter.com" class="link-button" target="_blank">
+                <span class="link-icon">🐦</span>
+                <span class="link-text">Twitter / X</span>
+            </a>
+            <a href="https://weibo.com" class="link-button" target="_blank">
+                <span class="link-icon">💬</span>
+                <span class="link-text">微博</span>
+            </a>
+            <a href="https://zhihu.com" class="link-button" target="_blank">
+                <span class="link-icon">💡</span>
+                <span class="link-text">知乎</span>
+            </a>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">🎬 视频平台</div>
+            <a href="https://www.youtube.com" class="link-button" target="_blank">
+                <span class="link-icon">📺</span>
+                <span class="link-text">YouTube</span>
+            </a>
+            <a href="https://www.bilibili.com" class="link-button" target="_blank">
+                <span class="link-icon">📺</span>
+                <span class="link-text">哔哩哔哩</span>
+            </a>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">🛠️ 常用工具</div>
+            <a href="https://translate.google.com" class="link-button" target="_blank">
+                <span class="link-icon">🌏</span>
+                <span class="link-text">Google 翻译</span>
+            </a>
+            <a href="https://www.deepl.com" class="link-button" target="_blank">
+                <span class="link-icon">🎯</span>
+                <span class="link-text">DeepL 翻译</span>
+            </a>
+            <a href="https://notion.so" class="link-button" target="_blank">
+                <span class="link-icon">📝</span>
+                <span class="link-text">Notion</span>
+            </a>
+        </div>
+        
+        <div class="category">
+            <div class="category-title">📚 学习资源</div>
+            <a href="https://www.coursera.org" class="link-button" target="_blank">
+                <span class="link-icon">🎓</span>
+                <span class="link-text">Coursera</span>
+            </a>
+            <a href="https://juejin.cn" class="link-button" target="_blank">
+                <span class="link-icon">💎</span>
+                <span class="link-text">掘金</span>
+            </a>
+            <a href="https://dev.to" class="link-button" target="_blank">
+                <span class="link-icon">👨‍💻</span>
+                <span class="link-text">Dev.to</span>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>Made with ❤️ | Powered by GitHub Pages</p>
+        </div>
+    </div>
+</body>
+</html>
