@@ -8,15 +8,19 @@
   <style>
     :root {
       --bg: #07111f;
-      --panel: rgba(10, 22, 40, 0.78);
+      --bg2: #040b14;
+      --panel: rgba(10, 22, 40, 0.76);
+      --panel2: rgba(255,255,255,0.03);
       --line: rgba(84, 168, 255, 0.24);
       --text: #e8f1ff;
       --muted: #97abc7;
       --blue: #28b8ff;
       --green: #74f06a;
       --violet: #9e6bff;
+      --shadow: 0 18px 60px rgba(0,0,0,0.24);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -27,16 +31,22 @@
         linear-gradient(180deg, #06101c 0%, #081525 52%, #050c15 100%);
       min-height: 100vh;
     }
+    a { color: inherit; }
     .wrap {
       width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 28px 0 64px;
+      padding: 24px 0 72px;
     }
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 28px;
+      gap: 16px;
+      margin-bottom: 26px;
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      backdrop-filter: blur(10px);
     }
     .brand {
       display: inline-flex;
@@ -46,8 +56,21 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       background: rgba(7, 17, 31, 0.55);
-      backdrop-filter: blur(12px);
       box-shadow: 0 0 0 1px rgba(255,255,255,0.03) inset;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-weight: 600;
     }
     .dot {
       width: 10px;
@@ -59,7 +82,7 @@
     .muted { color: var(--muted); }
     .hero {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: 1.18fr 0.92fr;
       gap: 22px;
       margin-bottom: 22px;
     }
@@ -69,13 +92,21 @@
       border-radius: 24px;
       padding: 24px;
       backdrop-filter: blur(14px);
-      box-shadow: 0 18px 60px rgba(0,0,0,0.24);
+      box-shadow: var(--shadow);
     }
     h1 {
-      font-size: clamp(42px, 8vw, 82px);
+      font-size: clamp(40px, 8vw, 82px);
       line-height: 0.96;
       margin: 12px 0 16px;
       letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 28px;
+      margin: 0 0 14px;
+    }
+    h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
     }
     .gradient {
       background: linear-gradient(90deg, #ffffff 0%, #74d8ff 44%, #6ef48d 100%);
@@ -85,9 +116,19 @@
     }
     .lead {
       font-size: 19px;
-      line-height: 1.7;
+      line-height: 1.72;
       color: #dce8fa;
       max-width: 720px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #b9d7ff;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
     .tags, .links {
       display: flex;
@@ -102,66 +143,97 @@
       background: rgba(255,255,255,0.03);
       color: var(--text);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
     .linkbtn.primary {
       background: linear-gradient(90deg, rgba(40,184,255,0.18), rgba(116,240,106,0.14));
     }
-    .mini-grid {
+    .mini-grid, .grid-2, .projects {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 18px;
+      gap: 16px;
     }
-    .metric {
+    .mini-grid { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); margin-top: 22px; }
+    .projects { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+    .metric, .feature, .step, .project {
       padding: 18px;
       border: 1px solid var(--line);
       border-radius: 18px;
-      background: rgba(255,255,255,0.03);
+      background: var(--panel2);
     }
     .metric strong {
       display: block;
       font-size: 34px;
       margin-bottom: 8px;
     }
-    .section-title {
-      font-size: 26px;
-      margin: 0 0 16px;
-    }
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 22px;
-    }
-    .project h3 {
-      margin: 0 0 12px;
-      font-size: 22px;
-    }
-    .project p {
-      color: var(--muted);
-      line-height: 1.75;
-      margin: 0 0 16px;
-    }
-    .footer {
-      margin-top: 26px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
     .stack {
       margin-top: 14px;
       line-height: 1.9;
       color: #dce8fa;
     }
-    @media (max-width: 960px) {
-      .hero, .projects { grid-template-columns: 1fr; }
-      .mini-grid { grid-template-columns: 1fr 1fr; }
+    .feature p, .project p, .step p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0;
     }
-    @media (max-width: 640px) {
-      .mini-grid { grid-template-columns: 1fr; }
+    .section {
+      margin-top: 22px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .section-header p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 720px;
+      line-height: 1.75;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(40,184,255,0.16);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      font-weight: 800;
+      color: #a7deff;
+    }
+    .cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 1080px) {
+      .hero, .projects, .steps { grid-template-columns: 1fr; }
+      .grid-2, .mini-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav { position: static; }
+      .grid-2, .mini-grid { grid-template-columns: 1fr; }
       .card { padding: 18px; border-radius: 18px; }
       .wrap { width: min(100% - 20px, 1180px); }
+      .nav-links { display: none; }
     }
   </style>
 </head>
@@ -169,11 +241,16 @@
   <div class="wrap">
     <div class="nav">
       <div class="brand"><span class="dot"></span><strong>uuoo.site</strong><span class="muted">AI 工作台</span></div>
+      <div class="nav-links">
+        <a href="#projects">项目</a>
+        <a href="#stack">架构</a>
+        <a href="#roadmap">路线</a>
+      </div>
     </div>
 
     <section class="hero">
       <div class="card">
-        <div class="muted">Personal operator stack</div>
+        <div class="eyebrow"><span class="dot"></span> Personal operator stack</div>
         <h1><span class="gradient">小杨的 AI 工作台</span></h1>
         <p class="lead">
           这里展示我当前正在推进的 AI 项目方向：<strong>OpenClaw Trinity</strong>、<strong>OpenClaw Token Optimizer</strong>，以及围绕聊天、路由、代码执行的一体化工作流。
@@ -187,11 +264,12 @@
         <div class="links">
           <a class="linkbtn primary" href="https://github.com/717986230/openclaw-workspace" target="_blank" rel="noreferrer">查看 openclaw-workspace</a>
           <a class="linkbtn" href="https://github.com/717986230/openclaw" target="_blank" rel="noreferrer">查看 openclaw</a>
+          <a class="linkbtn" href="#projects">查看项目</a>
         </div>
       </div>
 
-      <div class="card">
-        <h2 class="section-title">核心指标</h2>
+      <div class="card" id="stack">
+        <h2>核心指标</h2>
         <div class="mini-grid">
           <div class="metric">
             <strong style="color: var(--green);">50–80%</strong>
@@ -218,29 +296,82 @@
       </div>
     </section>
 
-    <section class="projects">
-      <article class="card project">
-        <h3>OpenClaw Trinity</h3>
-        <p>把 OpenClaw、Hermes、Claude Code 整合成一个更容易讲清楚、也更适合演示和推广的一体化项目方向。</p>
-        <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/projects/openclaw-trinity" target="_blank" rel="noreferrer">查看项目页</a>
-      </article>
-
-      <article class="card project">
-        <h3>OpenClaw Token Optimizer</h3>
-        <p>主打 Lazy Skill Loading、Smart Model Routing、Cache TTL Alignment、Token Budget Tracking，用更低成本运行 OpenClaw。</p>
-        <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/skills/openclaw-token-optimizer" target="_blank" rel="noreferrer">查看优化器</a>
-      </article>
-
-      <article class="card project">
-        <h3>项目资料与宣传内容</h3>
-        <p>已经整理了 README、推广文案、发布计划、素材方向，后续可以继续补演示视频、横版封面和上线入口。</p>
-        <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/docs" target="_blank" rel="noreferrer">查看文档</a>
-      </article>
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>为什么做这个站</h2>
+          <p>我不想把项目只做成一堆分散仓库，而是把它们整理成一个能被看懂、能被使用、也能继续迭代的统一入口。</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="feature">
+          <h3>统一入口</h3>
+          <p>把 OpenClaw、Hermes、Claude Code 相关内容放到一个明确的产品叙事里，而不是零散地分布在多个仓库和文档中。</p>
+        </div>
+        <div class="feature">
+          <h3>面向演示与传播</h3>
+          <p>项目不仅要能跑，也要能讲清楚。这个站点就是面向展示、讲解和持续发布的基础落点。</p>
+        </div>
+      </div>
     </section>
 
-    <div class="footer">
-      uuoo.site · 小杨的 AI 项目展示页
-    </div>
+    <section class="section" id="projects">
+      <div class="section-header">
+        <div>
+          <h2>当前项目</h2>
+          <p>目前优先推进两个方向：整合型产品概念页，以及真正能带来直接收益的优化器项目。</p>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <h3>OpenClaw Trinity</h3>
+          <p>把 OpenClaw、Hermes、Claude Code 整合成一个更容易讲清楚、也更适合演示和推广的一体化项目方向。</p>
+          <div class="links"><a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/projects/openclaw-trinity" target="_blank" rel="noreferrer">查看项目页</a></div>
+        </article>
+
+        <article class="project">
+          <h3>OpenClaw Token Optimizer</h3>
+          <p>主打 Lazy Skill Loading、Smart Model Routing、Cache TTL Alignment、Token Budget Tracking，用更低成本运行 OpenClaw。</p>
+          <div class="links"><a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/skills/openclaw-token-optimizer" target="_blank" rel="noreferrer">查看优化器</a></div>
+        </article>
+
+        <article class="project">
+          <h3>项目资料与宣传内容</h3>
+          <p>已经整理了 README、推广文案、发布计划、素材方向，后续会继续补充演示视频、站点素材和上线说明。</p>
+          <div class="links"><a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/docs" target="_blank" rel="noreferrer">查看文档</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="section-header">
+        <div>
+          <h2>接下来怎么推进</h2>
+          <p>先把故事讲清楚，再把演示打磨出来，最后把实际可跑的整合路径补齐。</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>整理入口</h3><p>继续收敛站点内容、README 和项目命名，让外部用户一眼知道重点是什么。</p></div>
+        <div class="step"><div class="num">2</div><h3>补演示</h3><p>制作终端演示、发布封面、Before / After 图，让项目更适合对外展示。</p></div>
+        <div class="step"><div class="num">3</div><h3>补整合文档</h3><p>把 OpenClaw、Hermes、Claude Code 的协作关系写成更具体的 setup 和 workflow。</p></div>
+        <div class="step"><div class="num">4</div><h3>正式发布</h3><p>配合域名、仓库和推广素材，形成一个完整可访问的项目官网入口。</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card cta">
+        <div>
+          <h2>现在可以直接看的内容</h2>
+          <p class="muted">你可以从 GitHub 仓库先看，等 Pages 和域名解析完成后，这里就会直接作为项目入口使用。</p>
+        </div>
+        <div class="links">
+          <a class="linkbtn primary" href="https://github.com/717986230/my-nav-site" target="_blank" rel="noreferrer">查看站点仓库</a>
+          <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace" target="_blank" rel="noreferrer">查看工作区</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">uuoo.site · 小杨的 AI 项目展示页</div>
   </div>
 </body>
 </html>
