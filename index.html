@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>uuoo.site | 小杨的 AI 工作台</title>
-  <meta name="description" content="OpenClaw Trinity、OpenClaw Token Optimizer 与 AI 工作流展示页。" />
+  <title>uuoo.site | OpenClaw Trinity</title>
+  <meta name="description" content="OpenClaw Trinity：把 OpenClaw、Hermes、Claude Code 和长期记忆整合到一个工作流里的 AI 工作台。" />
   <style>
     :root {
       --bg: #07111f;
@@ -82,7 +82,7 @@
     .muted { color: var(--muted); }
     .hero {
       display: grid;
-      grid-template-columns: 1.18fr 0.92fr;
+      grid-template-columns: 1.2fr 0.8fr;
       gap: 22px;
       margin-bottom: 22px;
     }
@@ -118,7 +118,7 @@
       font-size: 19px;
       line-height: 1.72;
       color: #dce8fa;
-      max-width: 720px;
+      max-width: 760px;
     }
     .eyebrow {
       display: inline-flex;
@@ -148,14 +148,14 @@
     .linkbtn.primary {
       background: linear-gradient(90deg, rgba(40,184,255,0.18), rgba(116,240,106,0.14));
     }
-    .mini-grid, .grid-2, .projects {
+    .mini-grid, .grid-2, .grid-3, .projects {
       display: grid;
       gap: 16px;
     }
     .mini-grid { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
     .grid-2 { grid-template-columns: repeat(2, 1fr); margin-top: 22px; }
-    .projects { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
-    .metric, .feature, .step, .project {
+    .grid-3, .projects { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+    .metric, .feature, .step, .project, .box {
       padding: 18px;
       border: 1px solid var(--line);
       border-radius: 18px;
@@ -171,7 +171,7 @@
       line-height: 1.9;
       color: #dce8fa;
     }
-    .feature p, .project p, .step p {
+    .feature p, .project p, .step p, .box p {
       color: var(--muted);
       line-height: 1.75;
       margin: 0;
@@ -189,7 +189,7 @@
     .section-header p {
       color: var(--muted);
       margin: 0;
-      max-width: 720px;
+      max-width: 760px;
       line-height: 1.75;
     }
     .steps {
@@ -224,8 +224,13 @@
       color: var(--muted);
       font-size: 14px;
     }
+    .pipeline {
+      font-size: 15px;
+      line-height: 1.95;
+      color: #dce8fa;
+    }
     @media (max-width: 1080px) {
-      .hero, .projects, .steps { grid-template-columns: 1fr; }
+      .hero, .projects, .steps, .grid-3 { grid-template-columns: 1fr; }
       .grid-2, .mini-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 720px) {
@@ -240,36 +245,38 @@
 <body>
   <div class="wrap">
     <div class="nav">
-      <div class="brand"><span class="dot"></span><strong>uuoo.site</strong><span class="muted">AI 工作台</span></div>
+      <div class="brand"><span class="dot"></span><strong>uuoo.site</strong><span class="muted">OpenClaw Trinity</span></div>
       <div class="nav-links">
+        <a href="#trinity">Trinity</a>
+        <a href="#workflow">工作流</a>
         <a href="#projects">项目</a>
-        <a href="#stack">架构</a>
         <a href="#roadmap">路线</a>
       </div>
     </div>
 
-    <section class="hero">
+    <section class="hero" id="trinity">
       <div class="card">
-        <div class="eyebrow"><span class="dot"></span> Personal operator stack</div>
-        <h1><span class="gradient">小杨的 AI 工作台</span></h1>
+        <div class="eyebrow"><span class="dot"></span> Integrated operator workflow</div>
+        <h1><span class="gradient">OpenClaw Trinity</span></h1>
         <p class="lead">
-          这里展示我当前正在推进的 AI 项目方向：<strong>OpenClaw Trinity</strong>、<strong>OpenClaw Token Optimizer</strong>，以及围绕聊天、路由、代码执行的一体化工作流。
+          一个把 <strong>OpenClaw</strong>、<strong>Hermes</strong>、<strong>Claude Code</strong> 和<strong>长期记忆系统</strong>整合到一起的 AI 工作台。
+          它的目标不是把几个项目并排摆放，而是把<strong>入口、路由、执行、结果回传、长期沉淀</strong>串成一条连续工作流。
         </p>
         <div class="tags">
-          <span class="tag">OpenClaw</span>
-          <span class="tag">Hermes</span>
-          <span class="tag">Claude Code</span>
-          <span class="tag">Operator Workflow</span>
+          <span class="tag">OpenClaw = control plane</span>
+          <span class="tag">Hermes = runtime path</span>
+          <span class="tag">Claude Code = coding engine</span>
+          <span class="tag">memory = long-term context</span>
         </div>
         <div class="links">
-          <a class="linkbtn primary" href="https://github.com/717986230/openclaw-workspace" target="_blank" rel="noreferrer">查看 openclaw-workspace</a>
-          <a class="linkbtn" href="https://github.com/717986230/openclaw" target="_blank" rel="noreferrer">查看 openclaw</a>
-          <a class="linkbtn" href="#projects">查看项目</a>
+          <a class="linkbtn primary" href="https://github.com/717986230/openclaw-workspace/tree/main/projects/openclaw-trinity" target="_blank" rel="noreferrer">查看 Trinity 项目</a>
+          <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace" target="_blank" rel="noreferrer">查看 openclaw-workspace</a>
+          <a class="linkbtn" href="#workflow">看核心流程</a>
         </div>
       </div>
 
-      <div class="card" id="stack">
-        <h2>核心指标</h2>
+      <div class="card">
+        <h2>项目核心指标</h2>
         <div class="mini-grid">
           <div class="metric">
             <strong style="color: var(--green);">50–80%</strong>
@@ -280,8 +287,8 @@
             <span class="muted">更低上下文加载成本</span>
           </div>
           <div class="metric">
-            <strong style="color: var(--violet);">Trinity</strong>
-            <span class="muted">OpenClaw + Hermes + Claude Code</span>
+            <strong style="color: var(--violet);">Unified</strong>
+            <span class="muted">统一入口、统一回传、统一记忆</span>
           </div>
           <div class="metric">
             <strong>v3.0.0</strong>
@@ -289,9 +296,10 @@
           </div>
         </div>
         <div class="stack">
-          <div><strong>OpenClaw</strong> = control plane</div>
-          <div><strong>Hermes</strong> = runtime path</div>
-          <div><strong>Claude Code</strong> = coding engine</div>
+          <div><strong>OpenClaw</strong>：会话入口、控制层、统一回传</div>
+          <div><strong>Hermes</strong>：第二执行路径、runtime 风格能力</div>
+          <div><strong>Claude Code</strong>：仓库分析、代码修改、调试实现</div>
+          <div><strong>memory/</strong>：长期上下文、偏好、经验、决策延续</div>
         </div>
       </div>
     </section>
@@ -299,18 +307,51 @@
     <section class="section">
       <div class="section-header">
         <div>
-          <h2>为什么做这个站</h2>
-          <p>我不想把项目只做成一堆分散仓库，而是把它们整理成一个能被看懂、能被使用、也能继续迭代的统一入口。</p>
+          <h2>为什么是 Trinity</h2>
+          <p>很多项目只强在一个层面：有的擅长聊天入口，有的擅长运行时，有的擅长代码执行。Trinity 要做的是把这些层接起来，而不是停留在“项目集合”。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="feature">
+          <h3>统一入口</h3>
+          <p>所有任务先进入 OpenClaw，由它负责会话承接、分流判断与结果回传。</p>
+        </div>
+        <div class="feature">
+          <h3>执行分层</h3>
+          <p>代码任务走 Claude Code，runtime / ACP 风格任务走 Hermes，一般助手任务保留在 OpenClaw。</p>
+        </div>
+        <div class="feature">
+          <h3>长期延续</h3>
+          <p>关键经验与偏好不留在临时对话里，而是进入 memory/，成为后续项目演进的一部分。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="section-header">
+        <div>
+          <h2>核心工作流</h2>
+          <p>第一条最值得打通的主线，不是“所有能力都接好”，而是把一条能讲清楚价值的链路做扎实。</p>
         </div>
       </div>
       <div class="grid-2">
-        <div class="feature">
-          <h3>统一入口</h3>
-          <p>把 OpenClaw、Hermes、Claude Code 相关内容放到一个明确的产品叙事里，而不是零散地分布在多个仓库和文档中。</p>
+        <div class="box">
+          <h3>主链路</h3>
+          <div class="pipeline">
+            1. 用户从聊天入口发起任务<br />
+            2. OpenClaw 接收并判断类型<br />
+            3. coding 任务 → Claude Code<br />
+            4. runtime / ACP 风格任务 → Hermes<br />
+            5. 结果回传到统一入口<br />
+            6. 长期有价值的信息 → memory/
+          </div>
         </div>
-        <div class="feature">
-          <h3>面向演示与传播</h3>
-          <p>项目不仅要能跑，也要能讲清楚。这个站点就是面向展示、讲解和持续发布的基础落点。</p>
+        <div class="box">
+          <h3>最适合先做的 demo</h3>
+          <p>
+            从聊天发起一个代码任务，例如：修复一个前端报错、分析一个 failing test、给某个仓库输出实现计划。<br /><br />
+            这条路径最容易展示 Trinity 的整合价值，也最适合做成官网展示、短视频和宣传图。
+          </p>
         </div>
       </div>
     </section>
@@ -319,26 +360,26 @@
       <div class="section-header">
         <div>
           <h2>当前项目</h2>
-          <p>目前优先推进两个方向：整合型产品概念页，以及真正能带来直接收益的优化器项目。</p>
+          <p>Trinity 是主角，Token Optimizer 是当前最成熟、最容易带来直接收益的能力型项目。</p>
         </div>
       </div>
       <div class="projects">
         <article class="project">
           <h3>OpenClaw Trinity</h3>
-          <p>把 OpenClaw、Hermes、Claude Code 整合成一个更容易讲清楚、也更适合演示和推广的一体化项目方向。</p>
-          <div class="links"><a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/projects/openclaw-trinity" target="_blank" rel="noreferrer">查看项目页</a></div>
+          <p>主整合项目。已经补了 README、workflow、demo、routing-rules、tasks、roadmap，开始形成完整产品骨架。</p>
+          <div class="links"><a class="linkbtn primary" href="https://github.com/717986230/openclaw-workspace/tree/main/projects/openclaw-trinity" target="_blank" rel="noreferrer">进入 Trinity</a></div>
         </article>
 
         <article class="project">
           <h3>OpenClaw Token Optimizer</h3>
-          <p>主打 Lazy Skill Loading、Smart Model Routing、Cache TTL Alignment、Token Budget Tracking，用更低成本运行 OpenClaw。</p>
+          <p>当前最适合对外传播的能力项目，主打 Lazy Skill Loading、Smart Model Routing、Cache TTL Alignment、Token Budget Tracking。</p>
           <div class="links"><a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/skills/openclaw-token-optimizer" target="_blank" rel="noreferrer">查看优化器</a></div>
         </article>
 
         <article class="project">
-          <h3>项目资料与宣传内容</h3>
-          <p>已经整理了 README、推广文案、发布计划、素材方向，后续会继续补充演示视频、站点素材和上线说明。</p>
-          <div class="links"><a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/docs" target="_blank" rel="noreferrer">查看文档</a></div>
+          <h3>记忆系统</h3>
+          <p>不是附属文档区，而是 Trinity 的长期上下文层。后续的偏好、经验、约束与演进记录都会继续沉淀在这里。</p>
+          <div class="links"><a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/memory" target="_blank" rel="noreferrer">查看 memory/</a></div>
         </article>
       </div>
     </section>
@@ -347,31 +388,32 @@
       <div class="section-header">
         <div>
           <h2>接下来怎么推进</h2>
-          <p>先把故事讲清楚，再把演示打磨出来，最后把实际可跑的整合路径补齐。</p>
+          <p>先把一条主链路做强，再逐步增加更多执行路径和更多对外展示能力。</p>
         </div>
       </div>
       <div class="steps">
-        <div class="step"><div class="num">1</div><h3>整理入口</h3><p>继续收敛站点内容、README 和项目命名，让外部用户一眼知道重点是什么。</p></div>
-        <div class="step"><div class="num">2</div><h3>补演示</h3><p>制作终端演示、发布封面、Before / After 图，让项目更适合对外展示。</p></div>
-        <div class="step"><div class="num">3</div><h3>补整合文档</h3><p>把 OpenClaw、Hermes、Claude Code 的协作关系写成更具体的 setup 和 workflow。</p></div>
-        <div class="step"><div class="num">4</div><h3>正式发布</h3><p>配合域名、仓库和推广素材，形成一个完整可访问的项目官网入口。</p></div>
+        <div class="step"><div class="num">1</div><h3>讲清楚</h3><p>继续收敛命名、首页、README 和一句话定位，让第一次进来的人马上理解 Trinity 是什么。</p></div>
+        <div class="step"><div class="num">2</div><h3>做 demo</h3><p>围绕“聊天入口 → coding 路由 → 结果回传 → 记忆沉淀”做一条真正能演示的主线。</p></div>
+        <div class="step"><div class="num">3</div><h3>补路径</h3><p>把 Hermes 的第二执行路径和更细的 routing 规则继续写实，逐步形成可运行的整合系统。</p></div>
+        <div class="step"><div class="num">4</div><h3>持续沉淀</h3><p>把每次关键经验写进 memory/，让 Trinity 不是一次性展示，而是持续成长的工作台。</p></div>
       </div>
     </section>
 
     <section class="section">
       <div class="card cta">
         <div>
-          <h2>现在可以直接看的内容</h2>
-          <p class="muted">你可以从 GitHub 仓库先看，等 Pages 和域名解析完成后，这里就会直接作为项目入口使用。</p>
+          <h2>现在就可以直接看</h2>
+          <p class="muted">当前最值得看的不是一堆零散仓库，而是 Trinity 项目骨架、Token Optimizer，以及已经被整合进去的长期记忆系统。</p>
         </div>
         <div class="links">
-          <a class="linkbtn primary" href="https://github.com/717986230/my-nav-site" target="_blank" rel="noreferrer">查看站点仓库</a>
-          <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace" target="_blank" rel="noreferrer">查看工作区</a>
+          <a class="linkbtn primary" href="https://github.com/717986230/openclaw-workspace/tree/main/projects/openclaw-trinity" target="_blank" rel="noreferrer">查看 Trinity 文档</a>
+          <a class="linkbtn" href="https://github.com/717986230/my-nav-site" target="_blank" rel="noreferrer">查看站点仓库</a>
+          <a class="linkbtn" href="https://github.com/717986230/openclaw" target="_blank" rel="noreferrer">查看 openclaw</a>
         </div>
       </div>
     </section>
 
-    <div class="footer">uuoo.site · 小杨的 AI 项目展示页</div>
+    <div class="footer">uuoo.site · OpenClaw Trinity 项目入口</div>
   </div>
 </body>
 </html>
