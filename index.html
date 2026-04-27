@@ -1,200 +1,246 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的导航站</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        .header {
-            text-align: center;
-            color: white;
-            margin-bottom: 30px;
-        }
-        
-        .header h1 {
-            font-size: 2em;
-            margin-bottom: 10px;
-        }
-        
-        .header p {
-            opacity: 0.9;
-        }
-        
-        .category {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-        
-        .category-title {
-            color: white;
-            font-size: 1.1em;
-            margin-bottom: 12px;
-            padding-left: 5px;
-        }
-        
-        .link-button {
-            display: flex;
-            align-items: center;
-            background: white;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin-bottom: 10px;
-            text-decoration: none;
-            color: #333;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        
-        .link-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-        
-        .link-icon {
-            width: 24px;
-            height: 24px;
-            margin-right: 12px;
-            font-size: 24px;
-        }
-        
-        .link-text {
-            font-weight: 500;
-        }
-        
-        .footer {
-            text-align: center;
-            color: rgba(255, 255, 255, 0.8);
-            margin-top: 30px;
-            font-size: 0.9em;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>uuoo.site | 小杨的 AI 工作台</title>
+  <meta name="description" content="OpenClaw Trinity、OpenClaw Token Optimizer 与 AI 工作流展示页。" />
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(10, 22, 40, 0.78);
+      --line: rgba(84, 168, 255, 0.24);
+      --text: #e8f1ff;
+      --muted: #97abc7;
+      --blue: #28b8ff;
+      --green: #74f06a;
+      --violet: #9e6bff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(40,184,255,0.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(158,107,255,0.14), transparent 24%),
+        linear-gradient(180deg, #06101c 0%, #081525 52%, #050c15 100%);
+      min-height: 100vh;
+    }
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(7, 17, 31, 0.55);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.03) inset;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      box-shadow: 0 0 18px rgba(40,184,255,0.7);
+    }
+    .muted { color: var(--muted); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.24);
+    }
+    h1 {
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: 0.96;
+      margin: 12px 0 16px;
+      letter-spacing: -0.04em;
+    }
+    .gradient {
+      background: linear-gradient(90deg, #ffffff 0%, #74d8ff 44%, #6ef48d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      font-size: 19px;
+      line-height: 1.7;
+      color: #dce8fa;
+      max-width: 720px;
+    }
+    .tags, .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .tag, .linkbtn {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .linkbtn.primary {
+      background: linear-gradient(90deg, rgba(40,184,255,0.18), rgba(116,240,106,0.14));
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .metric {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+    }
+    .metric strong {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 26px;
+      margin: 0 0 16px;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .project h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+    .project p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0 0 16px;
+    }
+    .footer {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .stack {
+      margin-top: 14px;
+      line-height: 1.9;
+      color: #dce8fa;
+    }
+    @media (max-width: 960px) {
+      .hero, .projects { grid-template-columns: 1fr; }
+      .mini-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .mini-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; border-radius: 18px; }
+      .wrap { width: min(100% - 20px, 1180px); }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🧭 我的导航站</h1>
-            <p>一键直达常用网站</p>
-        </div>
-        
-        <div class="category">
-            <div class="category-title">🔧 开发工具</div>
-            <a href="https://github.com" class="link-button" target="_blank">
-                <span class="link-icon">🐙</span>
-                <span class="link-text">GitHub</span>
-            </a>
-            <a href="https://stackoverflow.com" class="link-button" target="_blank">
-                <span class="link-icon">📚</span>
-                <span class="link-text">Stack Overflow</span>
-            </a>
-            <a href="https://developer.mozilla.org" class="link-button" target="_blank">
-                <span class="link-icon">📖</span>
-                <span class="link-text">MDN 文档</span>
-            </a>
-            <a href="https://npmjs.com" class="link-button" target="_blank">
-                <span class="link-icon">📦</span>
-                <span class="link-text">npm</span>
-            </a>
-        </div>
-        
-        <div class="category">
-            <div class="category-title">🔍 搜索引擎</div>
-            <a href="https://www.google.com" class="link-button" target="_blank">
-                <span class="link-icon">🌐</span>
-                <span class="link-text">Google</span>
-            </a>
-            <a href="https://www.bing.com" class="link-button" target="_blank">
-                <span class="link-icon">🔍</span>
-                <span class="link-text">Bing</span>
-            </a>
-            <a href="https://www.baidu.com" class="link-button" target="_blank">
-                <span class="link-icon">🐼</span>
-                <span class="link-text">百度</span>
-            </a>
-        </div>
-        
-        <div class="category">
-            <div class="category-title">📱 社交媒体</div>
-            <a href="https://twitter.com" class="link-button" target="_blank">
-                <span class="link-icon">🐦</span>
-                <span class="link-text">Twitter / X</span>
-            </a>
-            <a href="https://weibo.com" class="link-button" target="_blank">
-                <span class="link-icon">💬</span>
-                <span class="link-text">微博</span>
-            </a>
-            <a href="https://zhihu.com" class="link-button" target="_blank">
-                <span class="link-icon">💡</span>
-                <span class="link-text">知乎</span>
-            </a>
-        </div>
-        
-        <div class="category">
-            <div class="category-title">🎬 视频平台</div>
-            <a href="https://www.youtube.com" class="link-button" target="_blank">
-                <span class="link-icon">📺</span>
-                <span class="link-text">YouTube</span>
-            </a>
-            <a href="https://www.bilibili.com" class="link-button" target="_blank">
-                <span class="link-icon">📺</span>
-                <span class="link-text">哔哩哔哩</span>
-            </a>
-        </div>
-        
-        <div class="category">
-            <div class="category-title">🛠️ 常用工具</div>
-            <a href="https://translate.google.com" class="link-button" target="_blank">
-                <span class="link-icon">🌏</span>
-                <span class="link-text">Google 翻译</span>
-            </a>
-            <a href="https://www.deepl.com" class="link-button" target="_blank">
-                <span class="link-icon">🎯</span>
-                <span class="link-text">DeepL 翻译</span>
-            </a>
-            <a href="https://notion.so" class="link-button" target="_blank">
-                <span class="link-icon">📝</span>
-                <span class="link-text">Notion</span>
-            </a>
-        </div>
-        
-        <div class="category">
-            <div class="category-title">📚 学习资源</div>
-            <a href="https://www.coursera.org" class="link-button" target="_blank">
-                <span class="link-icon">🎓</span>
-                <span class="link-text">Coursera</span>
-            </a>
-            <a href="https://juejin.cn" class="link-button" target="_blank">
-                <span class="link-icon">💎</span>
-                <span class="link-text">掘金</span>
-            </a>
-            <a href="https://dev.to" class="link-button" target="_blank">
-                <span class="link-icon">👨‍💻</span>
-                <span class="link-text">Dev.to</span>
-            </a>
-        </div>
-        
-        <div class="footer">
-            <p>Made with ❤️ | Powered by GitHub Pages</p>
-        </div>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand"><span class="dot"></span><strong>uuoo.site</strong><span class="muted">AI 工作台</span></div>
     </div>
+
+    <section class="hero">
+      <div class="card">
+        <div class="muted">Personal operator stack</div>
+        <h1><span class="gradient">小杨的 AI 工作台</span></h1>
+        <p class="lead">
+          这里展示我当前正在推进的 AI 项目方向：<strong>OpenClaw Trinity</strong>、<strong>OpenClaw Token Optimizer</strong>，以及围绕聊天、路由、代码执行的一体化工作流。
+        </p>
+        <div class="tags">
+          <span class="tag">OpenClaw</span>
+          <span class="tag">Hermes</span>
+          <span class="tag">Claude Code</span>
+          <span class="tag">Operator Workflow</span>
+        </div>
+        <div class="links">
+          <a class="linkbtn primary" href="https://github.com/717986230/openclaw-workspace" target="_blank" rel="noreferrer">查看 openclaw-workspace</a>
+          <a class="linkbtn" href="https://github.com/717986230/openclaw" target="_blank" rel="noreferrer">查看 openclaw</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">核心指标</h2>
+        <div class="mini-grid">
+          <div class="metric">
+            <strong style="color: var(--green);">50–80%</strong>
+            <span class="muted">更低 token / API 成本</span>
+          </div>
+          <div class="metric">
+            <strong style="color: var(--blue);">40–93%</strong>
+            <span class="muted">更低上下文加载成本</span>
+          </div>
+          <div class="metric">
+            <strong style="color: var(--violet);">Trinity</strong>
+            <span class="muted">OpenClaw + Hermes + Claude Code</span>
+          </div>
+          <div class="metric">
+            <strong>v3.0.0</strong>
+            <span class="muted">Capability 0: Lazy Skill Loading</span>
+          </div>
+        </div>
+        <div class="stack">
+          <div><strong>OpenClaw</strong> = control plane</div>
+          <div><strong>Hermes</strong> = runtime path</div>
+          <div><strong>Claude Code</strong> = coding engine</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects">
+      <article class="card project">
+        <h3>OpenClaw Trinity</h3>
+        <p>把 OpenClaw、Hermes、Claude Code 整合成一个更容易讲清楚、也更适合演示和推广的一体化项目方向。</p>
+        <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/projects/openclaw-trinity" target="_blank" rel="noreferrer">查看项目页</a>
+      </article>
+
+      <article class="card project">
+        <h3>OpenClaw Token Optimizer</h3>
+        <p>主打 Lazy Skill Loading、Smart Model Routing、Cache TTL Alignment、Token Budget Tracking，用更低成本运行 OpenClaw。</p>
+        <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/skills/openclaw-token-optimizer" target="_blank" rel="noreferrer">查看优化器</a>
+      </article>
+
+      <article class="card project">
+        <h3>项目资料与宣传内容</h3>
+        <p>已经整理了 README、推广文案、发布计划、素材方向，后续可以继续补演示视频、横版封面和上线入口。</p>
+        <a class="linkbtn" href="https://github.com/717986230/openclaw-workspace/tree/main/docs" target="_blank" rel="noreferrer">查看文档</a>
+      </article>
+    </section>
+
+    <div class="footer">
+      uuoo.site · 小杨的 AI 项目展示页
+    </div>
+  </div>
 </body>
 </html>
